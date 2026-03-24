@@ -51,7 +51,7 @@ module Sidekiq
           # Display dead jobs as list
           @dead_jobs = @dead_jobs.map(&:job)
 
-          @undertaker_path = "undertaker/morgue/#{@req_job_class}/#{@req_error_class}/#{@req_bucket_name}"
+          @undertaker_path = "undertaker/morgue/#{@req_job_class}/#{@req_error_class}/#{params['error_msg']}/#{@req_bucket_name}"
 
           # Pagination
           @total_dead   = @dead_jobs.size
